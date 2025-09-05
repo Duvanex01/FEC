@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informática 1: Competencias Digitales y Ciudadanías Globales - Comunidad Emberá</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2E8B57, #228B22, #32CD32);
+            min-height: 100vh;
+            color: #2F4F4F;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 3px solid #DAA520;
+        }
+
+        .header h1 {
+            color: #8B4513;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #2E8B57;
+            margin-bottom: 10px;
+        }
+
+        .cultural-symbols {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            font-size: 2em;
+        }
+
+        .navigation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: #DAA520;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .module-card h3 {
+            color: #8B4513;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .module-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 3px solid #DAA520;
+            min-height: 600px;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide h2 {
+            color: #8B4513;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide h3 {
+            color: #2E8B57;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+            border-left: 5px solid #DAA520;
+            padding-left: 15px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #2F4F4F;
+        }
+
+        .slide ul {
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .slide li {
+            margin-bottom: 10px;
+        }
+
+        .activity-box {
+            background: linear-gradient(135deg, #FFE4B5, #F0E68C);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid #DAA520;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-box h4 {
+            color: #8B4513;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #DAA520, #FFD700);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .cultural-element {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(218, 165, 32, 0.1);
+            border-radius: 10px;
+        }
+
+        .example-box {
+            background: rgba(46, 139, 87, 0.1);
+            border-left: 5px solid #2E8B57;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #FFE4B5 0%, #FFE4B5 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .controls {
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+            
+            .navigation {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Informática 1: Competencias Digitales y Ciudadanías Globales 🌿</h1>
+            <p>FCE en los Territorios - Pueblo Rico, Risaralda</p>
+            <p><strong>Universidad Tecnológica de Pereira</strong></p>
+            <div class="cultural-symbols">
+                🌳 🏞️ 🦋 🌺 🏘️ 🎨
+            </div>
+            <p style="font-style: italic; color: #8B4513;">Conectando saberes ancestrales con herramientas digitales</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- Navegación por módulos -->
+        <div class="navigation" id="navigation">
+            <div class="module-card" onclick="showSlide(0)">
+                <span class="icon">🏠</span>
+                <h3>Inicio</h3>
+                <p>Bienvenida y presentación</p>
+            </div>
+            <div class="module-card" onclick="showSlide(1)">
+                <span class="icon">📱</span>
+                <h3>Módulo 1</h3>
+                <p>La tecnología en mi entorno</p>
+            </div>
+            <div class="module-card" onclick="showSlide(8)">
+                <span class="icon">🌍</span>
+                <h3>Módulo 2</h3>
+                <p>Ciudadanía global desde mi territorio</p>
+            </div>
+            <div class="module-card" onclick="showSlide(15)">
+                <span class="icon">💬</span>
+                <h3>Módulo 3</h3>
+                <p>Comunicación e interacción digital</p>
+            </div>
+            <div class="module-card" onclick="showSlide(22)">
+                <span class="icon">👩‍🏫</span>
+                <h3>Módulo 4</h3>
+                <p>Enseñar desde lo propio</p>
+            </div>
+            <div class="module-card" onclick="showSlide(29)">
+                <span class="icon">📖</span>
+                <h3>Módulo 5</h3>
+                <p>Contar historias digitales</p>
+            </div>
+            <div class="module-card" onclick="showSlide(36)">
+                <span class="icon">🌟</span>
+                <h3>Módulo 6</h3>
+                <p>Ser guía en la comunidad</p>
+            </div>
+        </div>
+
+        <!-- Diapositivas -->
+        
+        <!-- Diapositiva 0: Inicio -->
+        <div class="slide active">
+            <h2>🌿 Bienvenidos a Informática 1 🌿</h2>
+            <div class="cultural-element">
+                🏞️ Desde nuestro territorio Emberá hacia el mundo digital 🌍
+            </div>
+            <h3>¿Qué vamos a aprender?</h3>
+            <ul>
+                <li>🔧 Usar la tecnología que tenemos (celular, WhatsApp)</li>
+                <li>🌍 Ser ciudadanos del mundo sin perder nuestra identidad</li>
+                <li>📱 Comunicarnos y enseñar con herramientas digitales</li>
+                <li>📚 Contar nuestras historias usando tecnología</li>
+                <li>👥 Ser líderes educativos en nuestra comunidad</li>
+            </ul>
+            <div class="example-box">
+                <p><strong>Recuerda:</strong> Vamos a combinar nuestros <span class="highlight">saberes ancestrales</span> con las <span class="highlight">herramientas digitales básicas</span> que tenemos disponibles.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 1: La tecnología en mi entorno -->
+        
+        <!-- Diapositiva 1: Título Módulo 1 -->
+        <div class="slide">
+            <h2>📱 Módulo 1: La tecnología en mi entorno</h2>
+            <div class="cultural-element">
+                🌳 Conectando tradición y herramientas digitales 📱
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Reconocer la tecnología como parte de la vida diaria, conectando tradición y herramientas digitales.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>Qué es tecnología y competencia digital</li>
+                    <li>Tecnología ancestral Emberá</li>
+                    <li>El celular como herramienta educativa</li>
+                    <li>Classroom para comunicación académica</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 2: ¿Qué es tecnología? -->
+        <div class="slide">
+            <h2>🔧 ¿Qué es tecnología?</h2>
+            <div class="cultural-element">
+                🛠️ Herramientas que nos ayudan en la vida diaria
+            </div>
+            <h3>Tecnología = Herramientas útiles</h3>
+            <div class="example-box">
+                <p><strong>Ejemplos de tecnología:</strong></p>
+                <ul>
+                    <li>🏹 Arco y flecha para cazar</li>
+                    <li>🛶 Canoa para navegar el río</li>
+                    <li>🧺 Canasto para recoger frutos</li>
+                    <li>📱 Celular para comunicarse</li>
+                    <li>💡 Linterna para alumbrar</li>
+                </ul>
+            </div>
+            <p><span class="highlight">La tecnología siempre ha existido</span> en nuestra comunidad. Ahora agregamos herramientas digitales.</p>
+        </div>
+
+        <!-- Diapositiva 3: ¿Qué es competencia digital? -->
+        <div class="slide">
+            <h2>💻 ¿Qué es competencia digital?</h2>
+            <div class="cultural-element">
+                🎓 Saber usar herramientas digitales con propósito
+            </div>
+            <h3>Competencia digital = Usar bien la tecnología</h3>
+            <div class="example-box">
+                <p><strong>Ejemplos simples:</strong></p>
+                <ul>
+                    <li>📞 Hacer una llamada cuando es necesario</li>
+                    <li>📸 Tomar fotos para recordar o enseñar</li>
+                    <li>🎵 Grabar audio para compartir conocimiento</li>
+                    <li>💬 Enviar mensajes claros por WhatsApp</li>
+                    <li>📚 Usar el celular para aprender</li>
+                </ul>
+            </div>
+            <p>Es como <span class="highlight">saber pescar</span>: no solo tener la caña, sino usarla bien.</p>
+        </div>
+
+        <!-- Diapositiva 4: Tecnología ancestral Emberá -->
+        <div class="slide">
+            <h2>🏹 Tecnología ancestral Emberá</h2>
+            <div class="cultural-element">
+                🌿 Nuestros abuelos ya eran tecnológicos 🧓
+            </div>
+            <h3>Nuestra tecnología tradicional</h3>
+            <div class="example-box">
+                <p><strong>Tecnologías que usamos desde siempre:</strong></p>
+                <ul>
+                    <li>🧵 <strong>Tejer:</strong> crear ropa y objetos útiles</li>
+                    <li>🌱 <strong>Medicina natural:</strong> curar con plantas</li>
+                    <li>🛶 <strong>Navegación:</strong> conocer ríos y caminos</li>
+                    <li>🏠 <strong>Construcción:</strong> casas con materiales del bosque</li>
+                    <li>🎨 <strong>Arte:</strong> pintura corporal y artesanías</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Somos un pueblo tecnológico</span> desde hace siglos. Ahora sumamos herramientas digitales.</p>
+        </div>
+
+        <!-- Diapositiva 5: El celular como herramienta educativa -->
+        <div class="slide">
+            <h2>📱 El celular como herramienta educativa</h2>
+            <div class="cultural-element">
+                📚 Convertir el celular en un maestro portátil
+            </div>
+            <h3>¿Qué podemos hacer con el celular?</h3>
+            <div class="example-box">
+                <p><strong>Funciones educativas básicas:</strong></p>
+                <ul>
+                    <li>🎵 <strong>Grabadora:</strong> guardar historias y enseñanzas</li>
+                    <li>📸 <strong>Cámara:</strong> documentar plantas, animales, procesos</li>
+                    <li>📁 <strong>Galería:</strong> organizar fotos y videos</li>
+                    <li>💬 <strong>WhatsApp:</strong> compartir conocimiento</li>
+                    <li>⏰ <strong>Reloj:</strong> organizar tiempos de clase</li>
+                </ul>
+            </div>
+            <p>El celular es como una <span class="highlight">biblioteca pequeña</span> que llevamos siempre.</p>
+        </div>
+
+        <!-- Diapositiva 6: Google Classroom -->
+        <div class="slide">
+            <h2>🏫 Google Classroom</h2>
+            <div class="cultural-element">
+                📖 Aula virtual para comunicación académica
+            </div>
+            <h3>¿Qué es Classroom?</h3>
+            <p>Es como un <span class="highlight">salón de clases en el celular</span> donde:</p>
+            <div class="example-box">
+                <ul>
+                    <li>📝 El profesor deja tareas y materiales</li>
+                    <li>📤 Los estudiantes entregan trabajos</li>
+                    <li>💬 Todos pueden hacer preguntas</li>
+                    <li>📅 Se organizan fechas importantes</li>
+                    <li>📊 Se ven las calificaciones</li>
+                </ul>
+            </div>
+            <h3>¿Cómo entrar?</h3>
+            <p>1. Abrir navegador en el celular<br>
+            2. Buscar "classroom.google.com"<br>
+            3. Usar código que da el profesor</p>
+        </div>
+
+        <!-- Diapositiva 7: Actividad Módulo 1 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 1</h4>
+                <h3>Grabar y compartir conocimiento ancestral</h3>
+                <p><strong>Instrucciones:</strong></p>
+                <ol>
+                    <li>🎵 Abre la grabadora de tu celular</li>
+                    <li>🗣️ Graba un audio de 2 minutos explicando:</li>
+                    <ul>
+                        <li>🧵 Cómo se teje una pulsera</li>
+                        <li>🌿 Para qué sirve una planta medicinal</li>
+                        <li>🍲 Cómo se prepara un alimento tradicional</li>
+                    </ul>
+                    <li>💬 Envía el audio por WhatsApp al grupo de clase</li>
+                    <li>👂 Escucha los audios de tus compañeros</li>
+                </ol>
+                <p><strong>Objetivo:</strong> Practicar grabación y compartir saberes ancestrales usando tecnología.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 2: Ciudadanía global desde mi territorio -->
+        
+        <!-- Diapositiva 8: Título Módulo 2 -->
+        <div class="slide">
+            <h2>🌍 Módulo 2: Ciudadanía global desde mi territorio</h2>
+            <div class="cultural-element">
+                🏞️ Somos parte del mundo con identidad propia 🌟
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Comprender que formamos parte del mundo con identidad propia, conectándonos con otras culturas sin perder la esencia.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>Qué es ciudadanía global</li>
+                    <li>Nuestra identidad Emberá</li>
+                    <li>Lo que compartimos con el mundo</li>
+                    <li>Cómo conectarnos sin perder nuestra esencia</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 9: ¿Qué es ciudadanía global? -->
+        <div class="slide">
+            <h2>🌍 ¿Qué es ciudadanía global?</h2>
+            <div class="cultural-element">
+                🤝 Ser parte del mundo cuidando lo común
+            </div>
+            <h3>Ciudadanía global = Cuidar lo que compartimos</h3>
+            <div class="example-box">
+                <p><strong>Ejemplos de ciudadanía global:</strong></p>
+                <ul>
+                    <li>💧 <strong>Cuidar el agua:</strong> los ríos conectan territorios</li>
+                    <li>🌳 <strong>Proteger bosques:</strong> el aire es de todos</li>
+                    <li>🤝 <strong>Respetar culturas:</strong> cada pueblo es valioso</li>
+                    <li>🕊️ <strong>Vivir en paz:</strong> sin violencia ni discriminación</li>
+                    <li>📚 <strong>Compartir conocimiento:</strong> aprender unos de otros</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Desde nuestro territorio</span> podemos cuidar el mundo entero.</p>
+        </div>
+
+        <!-- Diapositiva 10: Identidad Emberá - Cultura -->
+        <div class="slide">
+            <h2>🎨 Nuestra identidad Emberá: Cultura</h2>
+            <div class="cultural-element">
+                🌺 Lo que nos hace únicos y especiales 🎨
+            </div>
+            <h3>Nuestra cultura es nuestro tesoro</h3>
+            <div class="example-box">
+                <p><strong>Elementos de nuestra cultura:</strong></p>
+                <ul>
+                    <li>🎨 <strong>Arte:</strong> pintura corporal, collares, artesanías</li>
+                    <li>🎵 <strong>Música:</strong> flautas, cantos tradicionales</li>
+                    <li>💃 <strong>Danzas:</strong> bailes ceremoniales</li>
+                    <li>📖 <strong>Historias:</strong> leyendas y mitos ancestrales</li>
+                    <li>🙏 <strong>Espiritualidad:</strong> conexión con la naturaleza</li>
+                </ul>
+            </div>
+            <p>Nuestra cultura es <span class="highlight">patrimonio de la humanidad</span>. Debemos protegerla y compartirla.</p>
+        </div>
+
+        <!-- Diapositiva 11: Identidad Emberá - Lengua -->
+        <div class="slide">
+            <h2>🗣️ Nuestra identidad Emberá: Lengua</h2>
+            <div class="cultural-element">
+                💬 Nuestra lengua es nuestra alma 🌟
+            </div>
+            <h3>La lengua Emberá es un tesoro</h3>
+            <div class="example-box">
+                <p><strong>Importancia de nuestra lengua:</strong></p>
+                <ul>
+                    <li>🧠 <strong>Pensamiento:</strong> pensamos diferente en Emberá</li>
+                    <li>👥 <strong>Identidad:</strong> nos conecta como pueblo</li>
+                    <li>📚 <strong>Conocimiento:</strong> guarda saberes ancestrales</li>
+                    <li>❤️ <strong>Sentimientos:</strong> expresamos emociones únicas</li>
+                    <li>🌍 <strong>Diversidad:</strong> enriquece al mundo</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Ser bilingüe</span> (Emberá-Español) es una fortaleza, no una debilidad.</p>
+        </div>
+
+        <!-- Diapositiva 12: Identidad Emberá - Territorio -->
+        <div class="slide">
+            <h2>🏞️ Nuestra identidad Emberá: Territorio</h2>
+            <div class="cultural-element">
+                🌳 La tierra es nuestra madre 🏞️
+            </div>
+            <h3>Nuestro territorio es sagrado</h3>
+            <div class="example-box">
+                <p><strong>Lo que significa nuestro territorio:</strong></p>
+                <ul>
+                    <li>🏠 <strong>Hogar:</strong> donde nacimos y crecimos</li>
+                    <li>🌿 <strong>Farmacia:</strong> plantas medicinales</li>
+                    <li>🍎 <strong>Despensa:</strong> alimentos del bosque y río</li>
+                    <li>🏫 <strong>Escuela:</strong> aprendemos de la naturaleza</li>
+                    <li>⛪ <strong>Templo:</strong> lugar sagrado y espiritual</li>
+                </ul>
+            </div>
+            <p>Cuidar nuestro territorio es <span class="highlight">cuidar nuestra vida</span> y la del planeta.</p>
+        </div>
+
+        <!-- Diapositiva 13: Lo que compartimos con el mundo -->
+        <div class="slide">
+            <h2>🤝 Lo que compartimos con otras culturas</h2>
+            <div class="cultural-element">
+                🌍 Todos somos humanos con sueños similares ❤️
+            </div>
+            <h3>Valores universales</h3>
+            <div class="example-box">
+                <p><strong>Lo que compartimos con todos los pueblos:</strong></p>
+                <ul>
+                    <li>❤️ <strong>Amor familiar:</strong> cuidar a nuestros hijos</li>
+                    <li>🤝 <strong>Amistad:</strong> ayudar al que lo necesita</li>
+                    <li>🌱 <strong>Respeto por la naturaleza:</strong> no destruir</li>
+                    <li>📚 <strong>Deseo de aprender:</strong> crecer como personas</li>
+                    <li>🕊️ <strong>Búsqueda de paz:</strong> vivir sin miedo</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Somos diferentes pero iguales</span> en lo más importante.</p>
+        </div>
+
+        <!-- Diapositiva 14: Actividad Módulo 2 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 2</h4>
+                <h3>Crear y compartir un relato cultural</h3>
+                <p><strong>Instrucciones:</strong></p>
+                <ol>
+                    <li>🤔 Piensa en una historia de tu comunidad:</li>
+                    <ul>
+                        <li>📖 Una leyenda que te contaron</li>
+                        <li>🎉 Una costumbre especial</li>
+                        <li>🌟 Un valor importante Emberá</li>
+                    </ul>
+                    <li>🎵 Graba un audio o video de 3 minutos contando la historia</li>
+                    <li>💬 Comparte en el grupo de WhatsApp</li>
+                    <li>🌍 Explica qué puede enseñar tu historia a otras culturas</li>
+                </ol>
+                <p><strong>Objetivo:</strong> Valorar nuestra identidad y conectarla con valores universales.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 3: Competencias digitales (Comunicación e interacción) -->
+        
+        <!-- Diapositiva 15: Título Módulo 3 -->
+        <div class="slide">
+            <h2>💬 Módulo 3: Comunicación e interacción digital</h2>
+            <div class="cultural-element">
+                📱 Usar herramientas digitales para enseñar 👩‍🏫
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Usar herramientas digitales básicas del celular para enseñar y comunicarse efectivamente.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>Uso básico del celular (cámara, grabadora, galería)</li>
+                    <li>WhatsApp educativo</li>
+                    <li>Cómo grabar, guardar y enviar materiales</li>
+                    <li>Crear contenido educativo simple</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 16: Uso básico del celular -->
+        <div class="slide">
+            <h2>📱 Uso básico del celular</h2>
+            <div class="cultural-element">
+                🔧 Conocer las herramientas básicas 📸
+            </div>
+            <h3>Funciones principales para educación</h3>
+            <div class="example-box">
+                <p><strong>1. 📸 Cámara:</strong></p>
+                <ul>
+                    <li>Tomar fotos de plantas, animales, procesos</li>
+                    <li>Grabar videos cortos explicativos</li>
+                    <li>Documentar trabajos de estudiantes</li>
+                </ul>
+                <p><strong>2. 🎵 Grabadora:</strong></p>
+                <ul>
+                    <li>Grabar explicaciones y cuentos</li>
+                    <li>Registrar sonidos de la naturaleza</li>
+                    <li>Crear audios educativos</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 17: Galería y organización -->
+        <div class="slide">
+            <h2>📁 Galería y organización</h2>
+            <div class="cultural-element">
+                🗂️ Organizar nuestros materiales educativos 📚
+            </div>
+            <h3>Cómo organizar fotos y videos</h3>
+            <div class="example-box">
+                <p><strong>Consejos para organizar:</strong></p>
+                <ul>
+                    <li>📅 <strong>Por fecha:</strong> materiales de cada clase</li>
+                    <li>📚 <strong>Por tema:</strong> plantas, animales, cultura</li>
+                    <li>👥 <strong>Por estudiante:</strong> trabajos individuales</li>
+                    <li>🎯 <strong>Por actividad:</strong> tareas específicas</li>
+                </ul>
+                <p><strong>Tip importante:</strong> Borrar fotos borrosas o repetidas para ahorrar espacio.</p>
+            </div>
+            <p><span class="highlight">Una galería organizada</span> es como una biblioteca ordenada.</p>
+        </div>
+
+        <!-- Diapositiva 18: WhatsApp educativo básico -->
+        <div class="slide">
+            <h2>💬 WhatsApp educativo - Básico</h2>
+            <div class="cultural-element">
+                📱 Convertir WhatsApp en herramienta de enseñanza 👩‍🏫
+            </div>
+            <h3>Funciones educativas de WhatsApp</h3>
+            <div class="example-box">
+                <p><strong>Lo que podemos hacer:</strong></p>
+                <ul>
+                    <li>🎵 <strong>Notas de voz:</strong> explicar temas hablando</li>
+                    <li>📸 <strong>Enviar fotos:</strong> mostrar ejemplos visuales</li>
+                    <li>🎬 <strong>Videos cortos:</strong> demostraciones paso a paso</li>
+                    <li>📝 <strong>Mensajes de texto:</strong> instrucciones claras</li>
+                    <li>📎 <strong>Documentos:</strong> compartir materiales</li>
+                </ul>
+            </div>
+            <p><span class="highlight">WhatsApp es gratis</span> y funciona con poca señal de internet.</p>
+        </div>
+
+        <!-- Diapositiva 19: WhatsApp educativo avanzado -->
+        <div class="slide">
+            <h2>💬 WhatsApp educativo - Avanzado</h2>
+            <div class="cultural-element">
+                📢 Herramientas especiales para profesores 🎓
+            </div>
+            <h3>Funciones especiales</h3>
+            <div class="example-box">
+                <p><strong>1. 📢 Listas de difusión:</strong></p>
+                <ul>
+                    <li>Enviar el mismo mensaje a varios estudiantes</li>
+                    <li>Cada uno recibe el mensaje individualmente</li>
+                    <li>Útil para tareas y recordatorios</li>
+                </ul>
+                <p><strong>2. 👥 Grupos de clase:</strong></p>
+                <ul>
+                    <li>Todos pueden ver los mensajes</li>
+                    <li>Estudiantes pueden ayudarse entre sí</li>
+                    <li>Compartir materiales con todos</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 20: Cómo grabar, guardar y enviar -->
+        <div class="slide">
+            <h2>🎵 Cómo grabar, guardar y enviar</h2>
+            <div class="cultural-element">
+                📱 Paso a paso para crear contenido 🎬
+            </div>
+            <h3>Proceso completo</h3>
+            <div class="example-box">
+                <p><strong>Para grabar audio:</strong></p>
+                <ol>
+                    <li>Abrir grabadora del celular</li>
+                    <li>Presionar botón rojo para grabar</li>
+                    <li>Hablar claro y despacio</li>
+                    <li>Presionar parar cuando termine</li>
+                    <li>Escuchar para verificar</li>
+                    <li>Guardar con nombre descriptivo</li>
+                </ol>
+                <p><strong>Para enviar por WhatsApp:</strong></p>
+                <ol>
+                    <li>Abrir chat o grupo</li>
+                    <li>Presionar clip 📎</li>
+                    <li>Seleccionar "Audio" o "Documento"</li>
+                    <li>Buscar el archivo guardado</li>
+                    <li>Enviar</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Diapositiva 21: Actividad Módulo 3 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 3</h4>
+                <h3>Crear una cápsula educativa</h3>
+                <p><strong>Instrucciones:</strong></p>
+                <ol>
+                    <li>🎯 Elige un tema sencillo para enseñar:</li>
+                    <ul>
+                        <li>🌱 Cómo sembrar una planta</li>
+                        <li>🧵 Cómo hacer un nudo básico</li>
+                        <li>📖 Contar una historia corta</li>
+                        <li>🍲 Preparar una bebida tradicional</li>
+                    </ul>
+                    <li>🎬 Crea un audio o video de máximo 2 minutos</li>
+                    <li>📱 Guárdalo en tu celular con nombre claro</li>
+                    <li>💬 Envíalo al grupo de WhatsApp de la clase</li>
+                    <li>👂 Ve las cápsulas de tus compañeros y comenta</li>
+                </ol>
+                <p><strong>Objetivo:</strong> Practicar creación y compartir contenido educativo digital.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 4: Enseñar desde lo propio -->
+        
+        <!-- Diapositiva 22: Título Módulo 4 -->
+        <div class="slide">
+            <h2>👩‍🏫 Módulo 4: Enseñar desde lo propio</h2>
+            <div class="cultural-element">
+                🌿 Nuestro entorno es nuestra aula 🏫
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Diseñar clases contextualizadas desde los saberes y herramientas disponibles en nuestro territorio.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>Qué es aprendizaje ubicuo</li>
+                    <li>Usar nuestro entorno como aula</li>
+                    <li>Planear clases con lo que tenemos</li>
+                    <li>Combinar tradición y tecnología</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 23: Aprendizaje ubicuo -->
+        <div class="slide">
+            <h2>🌍 Aprendizaje ubicuo</h2>
+            <div class="cultural-element">
+                📚 Aprender en cualquier lugar con lo que tenemos 🎒
+            </div>
+            <h3>¿Qué es aprendizaje ubicuo?</h3>
+            <p><span class="highlight">Ubicuo = en todas partes</span></p>
+            <div class="example-box">
+                <p><strong>Podemos aprender:</strong></p>
+                <ul>
+                    <li>🏞️ <strong>En el río:</strong> ciencias naturales, matemáticas</li>
+                    <li>🌳 <strong>En el bosque:</strong> biología, medicina tradicional</li>
+                    <li>🏠 <strong>En casa:</strong> cultura, lengua, valores</li>
+                    <li>🌾 <strong>En la huerta:</strong> agricultura, nutrición</li>
+                    <li>🎨 <strong>En el taller:</strong> arte, manualidades</li>
+                </ul>
+            </div>
+            <p>No necesitamos un salón especial para <span class="highlight">aprender y enseñar</span>.</p>
+        </div>
+
+        <!-- Diapositiva 24: El río como aula de ciencias -->
+        <div class="slide">
+            <h2>🏞️ El río como aula de ciencias</h2>
+            <div class="cultural-element">
+                💧 El río nos enseña muchas cosas 🐟
+            </div>
+            <h3>¿Qué podemos aprender en el río?</h3>
+            <div class="example-box">
+                <p><strong>Ciencias naturales:</strong></p>
+                <ul>
+                    <li>💧 <strong>Estados del agua:</strong> líquido, vapor, hielo</li>
+                    <li>🐟 <strong>Animales acuáticos:</strong> peces, ranas, insectos</li>
+                    <li>🌱 <strong>Plantas del agua:</strong> algas, lirios</li>
+                    <li>🔄 <strong>Ciclo del agua:</strong> lluvia, río, mar, nubes</li>
+                </ul>
+                <p><strong>Matemáticas:</strong></p>
+                <ul>
+                    <li>📏 <strong>Medidas:</strong> profundidad, ancho, largo</li>
+                    <li>⏱️ <strong>Tiempo:</strong> velocidad de la corriente</li>
+                    <li>🔢 <strong>Conteo:</strong> piedras, peces, plantas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 25: La huerta como aula de matemáticas -->
+        <div class="slide">
+            <h2>🌾 La huerta como aula de matemáticas</h2>
+            <div class="cultural-element">
+                🌱 Los números están en la naturaleza 🔢
+            </div>
+            <h3>Matemáticas en la huerta</h3>
+            <div class="example-box">
+                <p><strong>Conceptos que podemos enseñar:</strong></p>
+                <ul>
+                    <li>🔢 <strong>Números:</strong> contar semillas, plantas, frutos</li>
+                    <li>➕ <strong>Sumas:</strong> total de cosecha por parcela</li>
+                    <li>📐 <strong>Geometría:</strong> formas de las hojas, surcos rectos</li>
+                    <li>📏 <strong>Medidas:</strong> distancia entre plantas</li>
+                    <li>📊 <strong>Estadística:</strong> cuánto crece cada planta</li>
+                    <li>⏰ <strong>Tiempo:</strong> días para germinar, crecer, cosechar</li>
+                </ul>
+            </div>
+            <p><span class="highlight">La naturaleza es la mejor maestra</span> de matemáticas.</p>
+        </div>
+
+        <!-- Diapositiva 26: Planear una clase oral -->
+        <div class="slide">
+            <h2>🗣️ Cómo planear una clase oral</h2>
+            <div class="cultural-element">
+                📋 Organizar ideas para enseñar mejor 🎯
+            </div>
+            <h3>Pasos para planear</h3>
+            <div class="example-box">
+                <p><strong>1. 🎯 Objetivo claro:</strong></p>
+                <p>"Al final, mis estudiantes sabrán..."</p>
+                <p><strong>2. 🌟 Inicio motivador:</strong></p>
+                <p>Pregunta, historia o actividad que despierte interés</p>
+                <p><strong>3. 📚 Desarrollo:</strong></p>
+                <p>Explicar paso a paso con ejemplos del entorno</p>
+                <p><strong>4. 🎯 Práctica:</strong></p>
+                <p>Que los estudiantes hagan algo con lo aprendido</p>
+                <p><strong>5. 📝 Cierre:</strong></p>
+                <p>Resumir lo más importante</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 27: Combinar entorno y tecnología -->
+        <div class="slide">
+            <h2>🌿📱 Combinar entorno y tecnología</h2>
+            <div class="cultural-element">
+                🔗 Lo mejor de ambos mundos 🌍
+            </div>
+            <h3>Ejemplos prácticos</h3>
+            <div class="example-box">
+                <p><strong>Clase sobre plantas medicinales:</strong></p>
+                <ul>
+                    <li>🌿 Caminar y recoger plantas reales</li>
+                    <li>📸 Tomar fotos de cada planta</li>
+                    <li>🎵 Grabar explicación de usos</li>
+                    <li>💬 Compartir en WhatsApp del grupo</li>
+                </ul>
+                <p><strong>Clase sobre cuentos:</strong></p>
+                <ul>
+                    <li>📖 Contar historia bajo un árbol</li>
+                    <li>🎬 Grabar video del cuento</li>
+                    <li>🎨 Dibujar personajes en papel</li>
+                    <li>📱 Fotografiar los dibujos</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 28: Actividad Módulo 4 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 4</h4>
+                <h3>Planear y grabar una microclase</h3>
+                <p><strong>Instrucciones:</strong></p>
+                <ol>
+                    <li>🎯 Elige un tema que puedas enseñar con algo del entorno:</li>
+                    <ul>
+                        <li>🌱 Partes de una planta (con planta real)</li>
+                        <li>🔢 Números del 1 al 10 (con piedras o semillas)</li>
+                        <li>🎨 Colores (con flores o frutas)</li>
+                        <li>📖 Una leyenda (en un lugar especial)</li>
+                    </ul>
+                    <li>📋 Planea tu clase: objetivo, inicio, desarrollo, práctica, cierre</li>
+                    <li>🎬 Graba un video de 3-5 minutos dando la clase</li>
+                    <li>📱 Usa el celular para mostrar el objeto o lugar</li>
+                    <li>💬 Comparte en WhatsApp y explica por qué elegiste ese tema</li>
+                </ol>
+                <p><strong>Objetivo:</strong> Practicar enseñanza contextualizada con recursos disponibles.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 5: Contar historias como herramienta digital y educativa -->
+        
+        <!-- Diapositiva 29: Título Módulo 5 -->
+        <div class="slide">
+            <h2>📖 Módulo 5: Contar historias digitales</h2>
+            <div class="cultural-element">
+                🎭 Nuestras historias son tecnología ancestral 📚
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Reconocer la narración oral indígena como forma de aprendizaje, resistencia cultural y comunicación digital.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>La narración como tecnología ancestral</li>
+                    <li>Usar el celular para preservar historias</li>
+                    <li>Crear relatos educativos</li>
+                    <li>Conectar historias locales con diversidad cultural</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 30: Narración oral como tecnología ancestral -->
+        <div class="slide">
+            <h2>🎭 Narración oral: tecnología ancestral</h2>
+            <div class="cultural-element">
+                👴 Nuestros abuelos eran bibliotecas vivientes 📚
+            </div>
+            <h3>¿Por qué las historias son tecnología?</h3>
+            <div class="example-box">
+                <p><strong>Las historias sirven para:</strong></p>
+                <ul>
+                    <li>💾 <strong>Guardar información:</strong> como un disco duro</li>
+                    <li>📡 <strong>Transmitir conocimiento:</strong> de abuelos a nietos</li>
+                    <li>🎓 <strong>Enseñar valores:</strong> qué está bien y mal</li>
+                    <li>🧠 <strong>Desarrollar memoria:</strong> ejercitar la mente</li>
+                    <li>❤️ <strong>Crear vínculos:</strong> unir a la comunidad</li>
+                    <li>🛡️ <strong>Preservar cultura:</strong> mantener tradiciones vivas</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Contar historias</span> es nuestra tecnología más antigua y poderosa.</p>
+        </div>
+
+        <!-- Diapositiva 31: El celular para preservar historias -->
+        <div class="slide">
+            <h2>📱 El celular para preservar historias</h2>
+            <div class="cultural-element">
+                💾 Guardar nuestras historias para siempre 🔒
+            </div>
+            <h3>¿Por qué grabar nuestras historias?</h3>
+            <div class="example-box">
+                <p><strong>Beneficios de grabar:</strong></p>
+                <ul>
+                    <li>⏰ <strong>No se olvidan:</strong> quedan guardadas para siempre</li>
+                    <li>👥 <strong>Se comparten fácil:</strong> enviar por WhatsApp</li>
+                    <li>🌍 <strong>Llegan lejos:</strong> otras comunidades pueden escuchar</li>
+                    <li>👶 <strong>Para los niños:</strong> futuras generaciones las conocerán</li>
+                    <li>🎓 <strong>Para estudiar:</strong> material educativo permanente</li>
+                    <li>🏆 <strong>Reconocimiento:</strong> valorar a nuestros sabedores</li>
+                </ul>
+            </div>
+            <p>El celular se convierte en <span class="highlight">guardián de nuestra memoria</span>.</p>
+        </div>
+
+        <!-- Diapositiva 32: Tipos de relatos educativos -->
+        <div class="slide">
+            <h2>📚 Tipos de relatos educativos</h2>
+            <div class="cultural-element">
+                🎨 Diferentes historias para diferentes enseñanzas 🌟
+            </div>
+            <h3>¿Qué historias podemos crear?</h3>
+            <div class="example-box">
+                <p><strong>1. 🌿 Historias sobre plantas:</strong></p>
+                <ul><li>"La planta que cura el dolor de cabeza"</li></ul>
+                <p><strong>2. 🐾 Historias sobre animales:</strong></p>
+                <ul><li>"Por qué el jaguar tiene manchas"</li></ul>
+                <p><strong>3. 🍲 Historias sobre comidas:</strong></p>
+                <ul><li>"Cómo llegó el plátano a nuestra mesa"</li></ul>
+                <p><strong>4. 🎨 Historias sobre tradiciones:</strong></p>
+                <ul><li>"El primer collar de chaquiras"</li></ul>
+                <p><strong>5. 🌊 Historias sobre lugares:</strong></p>
+                <ul><li>"El río que habla"</li></ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 33: Estructura de una buena historia -->
+        <div class="slide">
+            <h2>📖 Estructura de una buena historia</h2>
+            <div class="cultural-element">
+                🏗️ Cómo construir historias que enseñen 🎯
+            </div>
+            <h3>Elementos de una historia educativa</h3>
+            <div class="example-box">
+                <p><strong>1. 🌟 Inicio atractivo:</strong></p>
+                <p>"Hace mucho tiempo, cuando los animales hablaban..."</p>
+                <p><strong>2. 👥 Personajes claros:</strong></p>
+                <p>Animales, plantas, personas de la comunidad</p>
+                <p><strong>3. 🎯 Problema o situación:</strong></p>
+                <p>Algo que resolver o aprender</p>
+                <p><strong>4. 🛤️ Desarrollo:</strong></p>
+                <p>Qué pasa, cómo se resuelve</p>
+                <p><strong>5. 📚 Enseñanza clara:</strong></p>
+                <p>Qué aprendemos de la historia</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 34: Conectar historias locales con diversidad cultural -->
+        <div class="slide">
+            <h2>🌍 Historias locales, conexión global</h2>
+            <div class="cultural-element">
+                🤝 Nuestras historias hablan a todo el mundo 🌟
+            </div>
+            <h3>¿Cómo conectar con otras culturas?</h3>
+            <div class="example-box">
+                <p><strong>Temas universales en nuestras historias:</strong></p>
+                <ul>
+                    <li>❤️ <strong>Amor y familia:</strong> todos aman a sus hijos</li>
+                    <li>🤝 <strong>Amistad y ayuda:</strong> todos necesitan amigos</li>
+                    <li>🌱 <strong>Respeto por la naturaleza:</strong> todos dependemos del planeta</li>
+                    <li>⚖️ <strong>Justicia y honestidad:</strong> valores universales</li>
+                    <li>🎓 <strong>Sabiduría y aprendizaje:</strong> todos quieren crecer</li>
+                </ul>
+            </div>
+            <p>Nuestras historias Emberá pueden <span class="highlight">enseñar a todo el mundo</span>.</p>
+        </div>
+
+        <!-- Diapositiva 35: Actividad Módulo 5 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 5</h4>
+                <h3>Grabar una historia cultural</h3>
+                <p><strong>Instrucciones:</strong></p>
+                <ol>
+                    <li>🤔 Elige una historia de tu comunidad:</li>
+                    <ul>
+                        <li>📖 Una leyenda que conoces</li>
+                        <li>🍲 Historia de una receta tradicional</li>
+                        <li>🎨 Origen de una tradición o rito</li>
+                        <li>🌿 Historia de una planta medicinal</li>
+                    </ul>
+                    <li>📝 Planea tu historia: inicio, personajes, problema, desarrollo, enseñanza</li>
+                    <li>🎵 Graba un audio de 3-5 minutos contando la historia</li>
+                    <li>💬 Comparte en el grupo de WhatsApp</li>
+                    <li>🌍 Explica qué puede aprender una persona de otra cultura con tu historia</li>
+                </ol>
+                <p><strong>Objetivo:</strong> Valorar la narración como herramienta educativa y de preservación cultural.</p>
+            </div>
+        </div>
+
+        <!-- MÓDULO 6: Ser guía en la comunidad -->
+        
+        <!-- Diapositiva 36: Título Módulo 6 -->
+        <div class="slide">
+            <h2>🌟 Módulo 6: Ser guía en la comunidad</h2>
+            <div class="cultural-element">
+                👩‍🏫 El maestro Emberá: líder y guardián cultural 🛡️
+            </div>
+            <h3>🎯 Objetivo</h3>
+            <p>Fortalecer el rol del docente Emberá como líder comunitario educativo y digital.</p>
+            <div class="example-box">
+                <p><strong>En este módulo aprenderemos:</strong></p>
+                <ul>
+                    <li>Ser líder educativo en la comunidad</li>
+                    <li>La escuela como espacio de protección cultural</li>
+                    <li>Uso consciente de la tecnología</li>
+                    <li>Ciudadanía digital responsable</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Diapositiva 37: Ser líder educativo Emberá -->
+        <div class="slide">
+            <h2>👩‍🏫 Ser líder educativo Emberá</h2>
+            <div class="cultural-element">
+                🌟 El maestro es el corazón de la comunidad ❤️
+            </div>
+            <h3>¿Qué significa ser líder educativo?</h3>
+            <div class="example-box">
+                <p><strong>Responsabilidades del maestro Emberá:</strong></p>
+                <ul>
+                    <li>📚 <strong>Enseñar conocimientos:</strong> académicos y culturales</li>
+                    <li>🛡️ <strong>Proteger la cultura:</strong> mantener tradiciones vivas</li>
+                    <li>🌉 <strong>Construir puentes:</strong> conectar tradición y modernidad</li>
+                    <li>👥 <strong>Guiar a la comunidad:</strong> en decisiones educativas</li>
+                    <li>🌱 <strong>Formar ciudadanos:</strong> orgullosos de su identidad</li>
+                    <li>🔮 <strong>Preparar el futuro:</strong> estudiantes capaces y seguros</li>
+                </ul>
+            </div>
+            <p>El maestro Emberá es <span class="highlight">guardián del pasado y constructor del futuro</span>.</p>
+        </div>
+
+        <!-- Diapositiva 38: La escuela como espacio de protección cultural -->
+        <div class="slide">
+            <h2>🏫 Escuela: espacio de protección cultural</h2>
+            <div class="cultural-element">
+                🛡️ La escuela defiende nuestra identidad 🌿
+            </div>
+            <h3>¿Cómo proteger la cultura desde la escuela?</h3>
+            <div class="example-box">
+                <p><strong>Estrategias de protección cultural:</strong></p>
+                <ul>
+                    <li>🗣️ <strong>Enseñar en lengua Emberá:</strong> mantener idioma vivo</li>
+                    <li>👴 <strong>Invitar sabedores:</strong> abuelos como maestros</li>
+                    <li>🎨 <strong>Practicar tradiciones:</strong> arte, música, danza</li>
+                    <li>🌿 <strong>Usar medicina tradicional:</strong> plantas y rituales</li>
+                    <li>📖 <strong>Contar historias ancestrales:</strong> mitos y leyendas</li>
+                    <li>🍲 <strong>Preparar comida tradicional:</strong> recetas ancestrales</li>
+                </ul>
+            </div>
+            <p>La escuela es <span class="highlight">fortaleza de nuestra identidad</span>.</p>
+        </div>
+
+        <!-- Diapositiva 39: Transformación social desde la educación -->
+        <div class="slide">
+            <h2>🔄 Transformación social desde la educación</h2>
+            <div class="cultural-element">
+                🌱 Educación que cambia vidas y comunidades 🏘️
+            </div>
+            <h3>¿Cómo transformar desde la educación?</h3>
+            <div class="example-box">
+                <p><strong>Cambios que podemos generar:</strong></p>
+                <ul>
+                    <li>💪 <strong>Autoestima cultural:</strong> orgullo de ser Emberá</li>
+                    <li>🎓 <strong>Mejores oportunidades:</strong> estudios y trabajo</li>
+                    <li>🤝 <strong>Participación comunitaria:</strong> liderazgo juvenil</li>
+                    <li>🌍 <strong>Conexión con el mundo:</strong> sin perder identidad</li>
+                    <li>⚖️ <strong>Defensa de derechos:</strong> territorio y cultura</li>
+                    <li>🌿 <strong>Cuidado ambiental:</strong> proteger la naturaleza</li>
+                </ul>
+            </div>
+            <p>La educación es <span class="highlight">semilla de transformación</span>.</p>
+        </div>
+
+        <!-- Diapositiva 40: Uso consciente del celular -->
+        <div class="slide">
+            <h2>📱 Uso consciente del celular</h2>
+            <div class="cultural-element">
+                ⚖️ Tecnología con propósito y equilibrio 🧘
+            </div>
+            <h3>¿Cómo usar el celular conscientemente?</h3>
+            <div class="example-box">
+                <p><strong>Principios para uso consciente:</strong></p>
+                <ul>
+                    <li>🎯 <strong>Con propósito:</strong> para aprender y enseñar</li>
+                    <li>⏰ <strong>Con límites:</strong> no todo el día pegado</li>
+                    <li>👥 <strong>Para conectar:</strong> no para aislarse</li>
+                    <li>🌿 <strong>Respetando la naturaleza:</strong> momentos sin tecnología</li>
+                    <li>👨‍👩‍👧‍👦 <strong>En familia:</strong> compartir, no competir</li>
+                    <li>🛡️ <strong>Con seguridad:</strong> proteger información personal</li>
+                </ul>
+            </div>
+            <p>El celular debe ser <span class="highlight">herramienta, no adicción</span>.</p>
+        </div>
+
+        <!-- Diapositiva 41: Ciudadanía digital responsable -->
+        <div class="slide">
+            <h2>🌐 Ciudadanía digital responsable</h2>
+            <div class="cultural-element">
+                🤝 Ser buen ciudadano también en internet 💻
+            </div>
+            <h3>¿Qué es ciudadanía digital?</h3>
+            <div class="example-box">
+                <p><strong>Comportamientos de buen ciudadano digital:</strong></p>
+                <ul>
+                    <li>🤝 <strong>Respeto:</strong> tratar bien a otros en línea</li>
+                    <li>🛡️ <strong>Privacidad:</strong> no compartir información personal</li>
+                    <li>✅ <strong>Información confiable:</strong> verificar antes de compartir</li>
+                    <li>🚫 <strong>No violencia:</strong> no insultar ni amenazar</li>
+                    <li>⚖️ <strong>Honestidad:</strong> no mentir ni engañar</li>
+                    <li>🌍 <strong>Responsabilidad:</strong> pensar antes de publicar</li>
+                </ul>
+            </div>
+            <p><span class="highlight">Los valores Emberá</span> también se aplican en el mundo digital.</p>
+        </div>
+
+        <!-- Diapositiva 42: Actividad Módulo 6 -->
+        <div class="slide">
+            <div class="activity-box">
+                <h4>🎯 Actividad Práctica - Módulo 6</h4>
+                <h3>Reflexión y compromiso comunitario</h3>
+                <p><strong>Parte 1 - Reflexión personal:</strong></p>
+                <ol>
+                    <li>🎵 Graba un audio de 3 minutos respondiendo:</li>
+                    <ul>
+                        <li>"¿Qué mensaje quiero dejar a mis estudiantes?"</li>
+                        <li>"¿Cómo voy a proteger nuestra cultura?"</li>
+                        <li>"¿Qué compromiso tengo con mi comunidad?"</li>
+                    </ul>
+                </ol>
+                <p><strong>Parte 2 - Reto comunitario (elige uno):</strong></p>
+                <ul>
+                    <li>👴 Enseñar a un abuelo a grabar un audio</li>
+                    <li>📸 Organizar una clase usando fotos</li>
+                    <li>💬 Enseñar a alguien a usar WhatsApp educativamente</li>
+                    <li>📚 Crear material educativo con herramientas básicas</li>
+                </ul>
+                <p><strong>Objetivo:</strong> Comprometerse como líder educativo y digital en la comunidad.</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 43: Cierre de la asignatura -->
+        <div class="slide">
+            <h2>🎓 Cierre de la asignatura</h2>
+            <div class="cultural-element">
+                🌟 Celebrando nuestros logros y saberes 🎉
+            </div>
+            <h3>🏆 Lo que hemos logrado</h3>
+            <div class="example-box">
+                <p><strong>Reconocimiento de saberes adquiridos:</strong></p>
+                <ul>
+                    <li>📱 <strong>Competencias digitales básicas:</strong> usar celular educativamente</li>
+                    <li>🌍 <strong>Ciudadanía global:</strong> conectar con el mundo desde nuestra identidad</li>
+                    <li>💬 <strong>Comunicación digital:</strong> WhatsApp como herramienta educativa</li>
+                    <li>👩‍🏫 <strong>Enseñanza contextualizada:</strong> usar nuestro entorno como aula</li>
+                    <li>📖 <strong>Narración digital:</strong> preservar historias con tecnología</li>
+                    <li>🌟 <strong>Liderazgo comunitario:</strong> ser guía educativo y cultural</li>
+                </ul>
+            </div>
+            <h3>🌿 Valoración de nuestra cultura</h3>
+            <p>Hemos aprendido que <span class="highlight">nuestra cultura Emberá es fuente de enseñanza</span> y que podemos usar herramientas digitales básicas para fortalecerla y compartirla.</p>
+        </div>
+
+        <!-- Diapositiva 44: Mensaje final -->
+        <div class="slide">
+            <h2>🌿 Mensaje final 🌟</h2>
+            <div class="cultural-element">
+                ❤️ Somos guardianes de la sabiduría ancestral y constructores del futuro 🔮
+            </div>
+            <h3>Para recordar siempre:</h3>
+            <div class="example-box">
+                <ul>
+                    <li>🏹 <strong>Somos tecnológicos</strong> desde hace siglos</li>
+                    <li>🌍 <strong>Somos ciudadanos del mundo</strong> con identidad propia</li>
+                    <li>📱 <strong>Las herramientas digitales</strong> son aliadas, no enemigas</li>
+                    <li>👩‍🏫 <strong>Como maestros</strong> somos líderes de transformación</li>
+                    <li>📚 <strong>Nuestras historias</strong> pueden enseñar al mundo entero</li>
+                    <li>🌱 <strong>El futuro</strong> se construye desde nuestras raíces</li>
+                </ul>
+            </div>
+            <div class="cultural-element">
+                🙏 Gracias por este camino de aprendizaje juntos 🤝
+            </div>
+            <p style="text-align: center; font-size: 1.5em; color: #8B4513; font-weight: bold;">
+                ¡Sigamos creciendo como educadores Emberá en el mundo digital! 🌟
+            </p>
+        </div>
+
+        <!-- Controles de navegación -->
+        <div class="controls">
+            <button class="btn" id="prevBtn" onclick="changeSlide(-1)">⬅️ Anterior</button>
+            <button class="btn" id="homeBtn" onclick="showSlide(0)" style="background: linear-gradient(135deg, #DAA520, #FFD700);">🏠 Menú</button>
+            <div class="slide-counter">
+                <span id="slideNumber">1</span> / <span id="totalSlides">45</span>
+            </div>
+            <button class="btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const navigation = document.getElementById('navigation');
+
+        // Inicializar
+        document.getElementById('totalSlides').textContent = totalSlides;
+        updateSlideDisplay();
+
+        function showSlide(slideIndex) {
+            // Ocultar navegación cuando se muestra una diapositiva específica
+            if (slideIndex > 0) {
+                navigation.style.display = 'none';
+            } else {
+                navigation.style.display = 'grid';
+            }
+            
+            currentSlide = slideIndex;
+            updateSlideDisplay();
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                showSlide(newSlide);
+            }
+        }
+
+        function updateSlideDisplay() {
+            // Ocultar todas las diapositivas
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Mostrar diapositiva actual
+            slides[currentSlide].classList.add('active');
+            
+            // Actualizar contador
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Actualizar barra de progreso
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Actualizar botones
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            
+            // Mostrar/ocultar navegación
+            if (currentSlide === 0) {
+                navigation.style.display = 'grid';
+            } else {
+                navigation.style.display = 'none';
+            }
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'Home') {
+                showSlide(0);
+            } else if (event.key === 'End') {
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // Navegación táctil básica
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    changeSlide(1);
+                } else {
+                    // Swipe right - previous slide
+                    changeSlide(-1);
+                }
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a2578a67180ce3',t:'MTc1NzAzOTgxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
